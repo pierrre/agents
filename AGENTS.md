@@ -45,6 +45,9 @@ Wrong:
 Right:
 // Concurrency: functions in this package must not be called concurrently with the same test name.
 
+GitLab and GitHub render commit messages and PR/MR descriptions as Markdown, where consecutive lines merge into a single paragraph.
+Group the sentences of a long body into paragraphs separated by one blank line so the rendered result stays readable.
+
 ## Git
 
 ### Commits
@@ -64,6 +67,7 @@ Update the commit message and the PR/MR description if the change makes them ina
 glab prompts hard-fail in non-TTY sessions, so always use non-interactive flags.
 `-f` is `--fill` (title/description from commits), NOT force — and `--fill` conflicts with explicit `--title`/`--description`.
 Non-interactive MR creation: `glab mr create --fill --target-branch <branch> -y`.
+The description set by `--fill` doesn't follow later amends; refresh it with `glab mr update <id> --description <text>`, also non-interactive.
 
 ### Open PR/MR in the browser
 
